@@ -42,7 +42,7 @@ export function Input({
         aria-invalid={Boolean(error)}
         aria-describedby={describedBy}
         className={[
-          "min-h-11 w-full rounded-xl border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted/75 transition-colors duration-150",
+          "min-h-11 w-full rounded-xl border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted transition-colors duration-150",
           error
             ? "border-foreground ring-1 ring-foreground"
             : "border-border hover:border-foreground/40 focus:border-accent",

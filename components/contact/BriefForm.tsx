@@ -504,10 +504,14 @@ export function BriefForm({
                     rows={5}
                     required
                     aria-invalid={Boolean(errors.description)}
-                    aria-describedby="description-hint description-error"
+                    aria-describedby={
+                      errors.description
+                        ? "description-error description-hint"
+                        : "description-hint"
+                    }
                     placeholder="Tuliskan konteks bisnis, target pengguna, dan hasil yang diharapkan (minimal 30 karakter)..."
                     className={[
-                      "w-full rounded-xl border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted/75 transition-colors duration-150",
+                      "w-full rounded-xl border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted transition-colors duration-150",
                       errors.description
                         ? "border-foreground ring-1 ring-foreground"
                         : "border-border hover:border-foreground/40 focus:border-accent",

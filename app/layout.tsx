@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -10,13 +11,28 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const SITE_DESCRIPTION =
+  "Website portofolio agensi fiktif NusaLab Digital: pengembangan web, desain UI/UX, dan produk digital.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: "NusaLab Digital | Studio Produk Digital & Web",
     template: "%s | NusaLab Digital",
   },
-  description:
-    "Website portofolio agensi fiktif NusaLab Digital: pengembangan web, desain UI/UX, dan produk digital.",
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "NusaLab Digital",
+    title: "NusaLab Digital | Studio Produk Digital & Web",
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NusaLab Digital | Studio Produk Digital & Web",
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({

@@ -7,6 +7,12 @@ export const metadata: Metadata = {
   title: "Studi Kasus",
   description:
     "Kumpulan studi kasus fiktif NusaLab Digital lengkap dengan masalah klien, solusi, dan metrik before-after.",
+  openGraph: {
+    title: "Studi Kasus | NusaLab Digital",
+    description:
+      "Kumpulan studi kasus fiktif NusaLab Digital lengkap dengan masalah klien, solusi, dan metrik before-after.",
+    url: "/work",
+  },
 };
 
 export default async function WorkPage({

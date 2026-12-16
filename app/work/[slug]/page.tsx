@@ -33,6 +33,11 @@ export async function generateMetadata({
   return {
     title: study.title,
     description: study.summary,
+    openGraph: {
+      title: `${study.title} | NusaLab Digital`,
+      description: study.summary,
+      url: `/work/${study.slug}`,
+    },
   };
 }
 

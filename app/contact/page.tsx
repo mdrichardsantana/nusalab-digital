@@ -6,6 +6,12 @@ export const metadata: Metadata = {
   title: "Kontak & Brief",
   description:
     "Kirim ringkasan kebutuhan proyek Anda melalui formulir brief bertahap NusaLab Digital.",
+  openGraph: {
+    title: "Kontak & Brief | NusaLab Digital",
+    description:
+      "Kirim ringkasan kebutuhan proyek Anda melalui formulir brief bertahap NusaLab Digital.",
+    url: "/contact",
+  },
 };
 
 export default async function ContactPage({

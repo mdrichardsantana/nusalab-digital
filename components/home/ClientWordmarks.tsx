@@ -235,10 +235,7 @@ export function ClientWordmarks() {
 
         <ul className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
           {FICTIONAL_CLIENTS.map((client) => (
-            <li
-              key={client.id}
-              className="flex items-center justify-start opacity-85"
-            >
+            <li key={client.id} className="flex items-center justify-start">
               {client.wordmark}
             </li>
           ))}

@@ -9,11 +9,18 @@ import { ClientWordmarks } from "@/components/home/ClientWordmarks";
 import { CaseStudyPreview } from "@/components/work/CaseStudyVisuals";
 import { buttonVariants } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { FadeInSection } from "@/components/ui/FadeInSection";
 
 export const metadata: Metadata = {
   title: "Beranda",
   description:
     "NusaLab Digital adalah studio pengembangan web, desain UI/UX, dan produk digital untuk UMKM dan tim produk.",
+  openGraph: {
+    title: "NusaLab Digital | Studio Produk Digital & Web",
+    description:
+      "NusaLab Digital adalah studio pengembangan web, desain UI/UX, dan produk digital untuk UMKM dan tim produk.",
+    url: "/",
+  },
 };
 
 export default function HomePage() {
@@ -52,7 +59,8 @@ export default function HomePage() {
         aria-labelledby="services-summary-heading"
         className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
       >
-        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <FadeInSection>
+          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-2xl space-y-2">
             <h2
               id="services-summary-heading"
@@ -118,13 +126,14 @@ export default function HomePage() {
             );
           })}
         </div>
+        </FadeInSection>
       </section>
 
       <section
         aria-labelledby="featured-work-heading"
         className="border-t border-border bg-background py-12 sm:py-16"
       >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <FadeInSection className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl space-y-2">
               <h2
@@ -202,14 +211,15 @@ export default function HomePage() {
               </article>
             ))}
           </div>
-        </div>
+        </FadeInSection>
       </section>
 
       <section
         aria-labelledby="closing-cta-heading"
         className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 sm:pb-20 lg:px-8"
       >
-        <Card className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+        <FadeInSection>
+          <Card className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl space-y-2">
             <h2
               id="closing-cta-heading"
@@ -238,6 +248,7 @@ export default function HomePage() {
             </Link>
           </div>
         </Card>
+        </FadeInSection>
       </section>
     </div>
   );

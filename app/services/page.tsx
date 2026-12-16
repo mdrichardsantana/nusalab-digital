@@ -4,11 +4,18 @@ import { getCaseStudyBySlug } from "@/content/case-studies";
 import { SERVICES, TECH_GROUPS, WORKFLOW_STEPS } from "@/content/services";
 import { buttonVariants } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { FadeInSection } from "@/components/ui/FadeInSection";
 
 export const metadata: Metadata = {
   title: "Layanan",
   description:
     "Layanan Pengembangan Web, Desain UI/UX, dan Produk Digital di NusaLab Digital beserta alur kerja dan teknologi yang digunakan.",
+  openGraph: {
+    title: "Layanan | NusaLab Digital",
+    description:
+      "Layanan Pengembangan Web, Desain UI/UX, dan Produk Digital di NusaLab Digital beserta alur kerja dan teknologi yang digunakan.",
+    url: "/services",
+  },
 };
 
 export default function ServicesPage() {
@@ -100,7 +107,8 @@ export default function ServicesPage() {
       </section>
 
       <section aria-labelledby="workflow-heading" className="space-y-6">
-        <div className="max-w-2xl space-y-2">
+        <FadeInSection className="space-y-6">
+          <div className="max-w-2xl space-y-2">
           <h2
             id="workflow-heading"
             className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
@@ -146,10 +154,12 @@ export default function ServicesPage() {
             </li>
           ))}
         </ol>
+        </FadeInSection>
       </section>
 
       <section aria-labelledby="tech-heading" className="space-y-6">
-        <div className="max-w-2xl space-y-2">
+        <FadeInSection className="space-y-6">
+          <div className="max-w-2xl space-y-2">
           <h2
             id="tech-heading"
             className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
@@ -185,6 +195,7 @@ export default function ServicesPage() {
             </Card>
           ))}
         </div>
+        </FadeInSection>
       </section>
 
       <section aria-labelledby="services-cta-heading">

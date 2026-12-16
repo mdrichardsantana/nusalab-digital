@@ -5,6 +5,12 @@ export const metadata: Metadata = {
   title: "Estimasi Proyek",
   description:
     "Hitung kisaran biaya dan durasi pengembangan website atau aplikasi Anda bersama NusaLab Digital.",
+  openGraph: {
+    title: "Estimasi Proyek | NusaLab Digital",
+    description:
+      "Hitung kisaran biaya dan durasi pengembangan website atau aplikasi Anda bersama NusaLab Digital.",
+    url: "/estimate",
+  },
 };
 
 export default function EstimatePage() {
