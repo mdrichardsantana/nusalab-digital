@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import studioWorkspaceImg from "@/public/images/studio-workspace.jpg";
 import {
   CASE_STUDIES,
   CASE_STUDY_CATEGORY_LABELS,
@@ -26,29 +28,44 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div>
-      <section className="mx-auto max-w-6xl px-4 pt-6 pb-10 sm:px-6 sm:pt-12 sm:pb-16 lg:px-8">
-        <div className="max-w-3xl space-y-4 sm:space-y-6">
-          <h1 className="text-3xl leading-[1.15] font-bold tracking-tight text-foreground sm:text-5xl">
-            Produk digital yang bekerja sekeras bisnis Anda.
-          </h1>
-          <p className="text-sm leading-relaxed text-muted sm:text-lg">
-            NusaLab Digital membantu UMKM dan tim produk melalui Pengembangan
-            Web, Desain UI/UX, dan Produk Digital dengan alur kerja terukur.
-          </p>
+      <section className="relative overflow-hidden">
+        <Image
+          src={studioWorkspaceImg}
+          alt="Suasana meja kerja studio pengembangan web dan desain produk digital NusaLab Digital"
+          fill
+          preload
+          fetchPriority="high"
+          sizes="100vw"
+          className="object-cover object-right"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-background/80 md:bg-gradient-to-r md:from-background/90 md:via-background/75 md:to-background/30"
+        />
+        <div className="relative z-10 mx-auto max-w-6xl px-4 pt-6 pb-10 sm:px-6 sm:pt-12 sm:pb-16 lg:px-8">
+          <div className="max-w-3xl space-y-4 sm:space-y-6">
+            <h1 className="text-3xl leading-[1.15] font-bold tracking-tight text-foreground sm:text-5xl">
+              Produk digital yang bekerja sekeras bisnis Anda.
+            </h1>
+            <p className="text-sm leading-relaxed text-muted sm:text-lg">
+              NusaLab Digital membantu UMKM dan tim produk melalui Pengembangan
+              Web, Desain UI/UX, dan Produk Digital dengan alur kerja terukur.
+            </p>
 
-          <div className="flex flex-wrap gap-3 pt-1">
-            <Link
-              href="/estimate"
-              className={buttonVariants({ variant: "primary", size: "lg" })}
-            >
-              Hitung Estimasi
-            </Link>
-            <Link
-              href="/work"
-              className={buttonVariants({ variant: "secondary", size: "lg" })}
-            >
-              Lihat Studi Kasus
-            </Link>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <Link
+                href="/estimate"
+                className={buttonVariants({ variant: "primary", size: "lg" })}
+              >
+                Hitung Estimasi
+              </Link>
+              <Link
+                href="/work"
+                className={buttonVariants({ variant: "secondary", size: "lg" })}
+              >
+                Lihat Studi Kasus
+              </Link>
+            </div>
           </div>
         </div>
       </section>
