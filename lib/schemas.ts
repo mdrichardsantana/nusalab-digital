@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { AddonFeatureId, ProjectTypeId } from "@/content/pricing";
+import type { CaseStudyFilterId } from "@/content/case-studies";
 
 export const PROJECT_TYPE_IDS = [
   "company-profile",
@@ -140,4 +141,24 @@ export function parseEstimateSearchParams(
 
   const features = ADDON_FEATURE_IDS.filter((id) => validSet.has(id));
   return { projectType, features };
+}
+
+export const CASE_STUDY_FILTER_IDS = [
+  "all",
+  "webapp",
+  "ecommerce",
+  "branding",
+] as const satisfies readonly CaseStudyFilterId[];
+
+export const caseStudyFilterSchema = z.enum(CASE_STUDY_FILTER_IDS);
+
+export function parseWorkCategoryParam(
+  rawParams: Record<string, string | string[] | undefined>,
+): CaseStudyFilterId {
+  const rawCategory = Array.isArray(rawParams.category)
+    ? rawParams.category[0]
+    : rawParams.category;
+
+  const parsed = caseStudyFilterSchema.safeParse(rawCategory?.trim());
+  return parsed.success ? parsed.data : "all";
 }

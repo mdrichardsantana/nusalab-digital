@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   briefFormSchema,
   parseEstimateSearchParams,
+  parseWorkCategoryParam,
   type BriefFormValues,
 } from "@/lib/schemas";
 import { calculateEstimate } from "@/lib/estimate";
@@ -108,5 +109,22 @@ describe("briefFormSchema", () => {
     });
 
     expect(result.success).toBe(false);
+  });
+});
+
+describe("parseWorkCategoryParam", () => {
+  it("parses valid category parameters", () => {
+    expect(parseWorkCategoryParam({ category: "ecommerce" })).toBe("ecommerce");
+    expect(parseWorkCategoryParam({ category: "webapp" })).toBe("webapp");
+    expect(parseWorkCategoryParam({ category: "branding" })).toBe("branding");
+    expect(parseWorkCategoryParam({ category: "all" })).toBe("all");
+  });
+
+  it("falls back to all for missing or invalid category parameters", () => {
+    expect(parseWorkCategoryParam({})).toBe("all");
+    expect(parseWorkCategoryParam({ category: "ngawur" })).toBe("all");
+    expect(parseWorkCategoryParam({ category: ["invalid", "webapp"] })).toBe(
+      "all",
+    );
   });
 });

@@ -12,3 +12,6 @@ minimumReleaseAgeExclude:
   - eslint-config-next@16.5.2
   - next@16.5.2
   - '@hookform/resolvers@7.0.21'
+  - framer-motion@15.0.3
+  - motion-dom@15.0.3
+  - motion@15.0.3
