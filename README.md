@@ -2,7 +2,7 @@
 
 Website profil perusahaan dan portofolio interaktif untuk **NusaLab Digital**, sebuah agensi digital fiktif yang berfokus pada pengembangan web modern, desain UI/UX, dan produk digital (SaaS).
 
-🔗 **Live Demo:** [https://nusalab-digital.vercel.app](https://nusalab-digital.vercel.app) *(ganti dengan link deployment Anda)*
+🔗 **Live Demo:** [https://nusalab-digital.vercel.app](https://nusalab-digital.vercel.app) 
 
 ## ✨ Fitur Utama
 - **Kalkulator Estimasi Proyek Interaktif:** Menghitung kisaran biaya dan durasi pengerjaan secara *real-time* berdasarkan jenis proyek dan fitur tambahan.
