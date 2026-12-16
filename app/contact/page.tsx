@@ -1,41 +1,38 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { buttonVariants } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { BriefForm } from "@/components/contact/BriefForm";
+import { parseEstimateSearchParams } from "@/lib/schemas";
 
 export const metadata: Metadata = {
   title: "Kontak & Brief",
   description:
-    "Halaman placeholder kontak dan brief proyek NusaLab Digital (Milestone M1).",
+    "Kirim ringkasan kebutuhan proyek Anda melalui formulir brief bertahap NusaLab Digital.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const resolvedSearchParams = await searchParams;
+  const parsedEstimate = parseEstimateSearchParams(resolvedSearchParams);
+
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      <Card className="max-w-2xl space-y-4">
-        <p className="text-sm font-semibold text-accent">Rute /contact</p>
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <header className="mb-8 max-w-2xl space-y-3 sm:mb-10">
         <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          Kontak & Brief
+          Kirim Brief Proyek
         </h1>
         <p className="text-base leading-relaxed text-muted">
-          Halaman ini masih berupa placeholder Milestone M1. Formulir brief
-          bertahap dan integrasi Server Action akan dibangun pada Milestone M3.
+          Lengkapi detail kontak dan kebutuhan proyek dalam tiga langkah
+          singkat. Jika datang dari halaman estimasi, pilihan Anda sudah terisi
+          otomatis.
         </p>
-        <div className="flex flex-wrap gap-3 pt-2">
-          <Link
-            href="/estimate"
-            className={buttonVariants({ variant: "primary", size: "md" })}
-          >
-            Buka Halaman Estimasi
-          </Link>
-          <Link
-            href="/"
-            className={buttonVariants({ variant: "secondary", size: "md" })}
-          >
-            Kembali ke Beranda
-          </Link>
-        </div>
-      </Card>
+      </header>
+
+      <BriefForm
+        initialProjectType={parsedEstimate.projectType}
+        initialFeatures={parsedEstimate.features}
+      />
     </div>
   );
 }
